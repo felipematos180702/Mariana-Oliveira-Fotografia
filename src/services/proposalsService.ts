@@ -34,7 +34,7 @@ export const MOCK_PROPOSALS: ProposalData[] = [
     cliente: 'Clara & Henrique Mendes',
     categoria: 'Casamentos',
     data: '18 de Outubro de 2026',
-    local: 'Fazenda Vila Rica · Itatiba, SP',
+    local: 'Fazenda Vila Rica · Feira de Santana - BA',
     tituloPacote: 'Cobertura Documental Completa · Coleção Raízes',
     itensInclusos: [
       'Cobertura fotográfica contínua de até 10 horas (making of, cerimônia e recepção)',
@@ -49,7 +49,7 @@ export const MOCK_PROPOSALS: ProposalData[] = [
     condicoesPagamento:
       '30% de sinal na assinatura para reserva exclusiva da data e saldo em até 6x sem juros no PIX programado ou cartão até 15 dias antes do evento.',
     observacoes:
-      'Deslocamento para Itatiba já contemplado neste orçamento. Caso desejem incluir álbum impresso 30x30cm com 60 páginas, podemos adicionar sob demanda após a entrega da galeria.',
+      'Deslocamento em Feira de Santana - BA e região já contemplado neste orçamento. Caso desejem incluir álbum impresso 30x30cm com 60 páginas, podemos adicionar sob demanda após a entrega da galeria.',
     validade: 'Proposta válida por 15 dias corridos.',
   },
   {
@@ -57,7 +57,7 @@ export const MOCK_PROPOSALS: ProposalData[] = [
     cliente: 'Família Souza',
     categoria: 'Campanhas Sazonais / Natal',
     data: '22 de Novembro de 2026',
-    local: 'Estúdio Luz Natural · Pinheiros, SP',
+    local: 'Estúdio Luz Natural · Santa Mônica, Feira de Santana - BA',
     tituloPacote: 'Mini Sessão Editorial de Natal · Edição Afeto',
     itensInclusos: [
       'Sessão fotográfica com duração de 45 minutos em cenário minimalista de Natal',
@@ -78,7 +78,7 @@ export const MOCK_PROPOSALS: ProposalData[] = [
     cliente: 'Norte Engenharia & Arquitetura',
     categoria: 'Eventos Corporativos',
     data: '05 de Novembro de 2026',
-    local: 'Auditório Rooftop Paulista · São Paulo, SP',
+    local: 'Auditório Empresarial · Kalilândia, Feira de Santana - BA',
     tituloPacote: 'Cobertura Institucional & Palestras · Dia Inteiro',
     itensInclusos: [
       'Cobertura fotográfica de 8 horas (credenciamento, keynotes, painéis e coquetel)',

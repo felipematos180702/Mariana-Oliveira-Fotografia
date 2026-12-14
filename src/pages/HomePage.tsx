@@ -102,7 +102,7 @@ export function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
             <p className="text-xs font-medium tracking-wider text-[#5C5852]">
-              Fotografia Autoral <span aria-hidden="true">·</span> São Paulo e Destinos
+              Fotografia Autoral <span aria-hidden="true">·</span> Feira de Santana - BA e Região
             </p>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-[1.1] tracking-tight text-[#1A1917] [text-wrap:balance]">
@@ -151,7 +151,7 @@ export function HomePage() {
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-6 text-[#FAF8F5]">
                 <p className="font-serif text-lg">Cerimônia no Campo</p>
                 <p className="text-xs text-[#FAF8F5]/85">
-                  Casamentos <span aria-hidden="true">·</span> Luz natural <span aria-hidden="true">·</span> Itatiba, SP
+                  Casamentos <span aria-hidden="true">·</span> Luz natural <span aria-hidden="true">·</span> Feira de Santana - BA
                 </p>
               </figcaption>
             </figure>

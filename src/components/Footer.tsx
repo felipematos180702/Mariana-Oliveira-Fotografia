@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Mail, MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { STUDIO_INFO, buildWhatsAppUrl } from '../config/siteConfig';
 
 export function Footer() {
@@ -81,9 +81,14 @@ export function Footer() {
                   href={STUDIO_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[#5C5852] hover:text-[#1A1917] transition-colors"
+                  className="inline-flex items-center gap-2.5 text-[#5C5852] hover:text-[#1A1917] transition-colors"
                 >
-                  <Instagram className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <img
+                    src={STUDIO_INFO.photographerPortrait}
+                    alt="Mariana Oliveira no Instagram"
+                    referrerPolicy="no-referrer"
+                    className="w-6 h-6 rounded-full object-cover object-top border border-[#D8D1C7] shrink-0"
+                  />
                   <span>{STUDIO_INFO.instagramHandle}</span>
                 </a>
               </div>
