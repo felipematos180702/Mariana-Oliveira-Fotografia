@@ -67,7 +67,7 @@ export const STUDIO_INFO = {
   instagramHandle: '@marianaoliveirafoto',
   instagramUrl: 'https://instagram.com',
   email: 'contato@marianaoliveirafotografia.com.br',
-  photographerPortrait: '/src/assets/images/portrait_mariana_photographer_1797256868163.jpg',
+  photographerPortrait: '/assets/aistudio/foto_mariana_teste_f100e657.webp',
 };
 
 export function buildWhatsAppUrl(message: string): string {

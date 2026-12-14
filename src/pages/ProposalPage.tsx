@@ -15,6 +15,7 @@ import {
 } from '../services/proposalsService';
 import { buildWhatsAppUrl } from '../config/siteConfig';
 import { ResilientImage } from '../components/ResilientImage';
+import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export function ProposalPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -208,7 +209,7 @@ export function ProposalPage() {
 
       {/* 2. REFERÊNCIAS VISUAIS & ABORDAGEM AUTOMÁTICA DA CATEGORIA */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-        <div className="space-y-2 mb-6">
+        <RevealOnScroll className="space-y-2 mb-6">
           <p className="text-xs font-medium tracking-wider text-[#5C5852]">
             Estilo & Referências <span aria-hidden="true">·</span> {categoryInfo.label}
           </p>
@@ -218,32 +219,31 @@ export function ProposalPage() {
           <p className="text-sm sm:text-base text-[#5C5852] leading-relaxed max-w-3xl">
             {categoryInfo.proposalApproach}
           </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {categoryInfo.referenceImages.map((img, idx) => (
-            <figure
-              key={`${categoryInfo.id}-ref-${idx}`}
-              className="overflow-hidden rounded-2xl border border-[#E6E1DA] bg-[#FFFFFF]"
-            >
-              <div className="aspect-[4/3] bg-[#EFEAE2]">
-                <ResilientImage
-                  src={img.url}
-                  alt={img.caption}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <figcaption className="px-4 py-3 text-xs text-[#5C5852] border-t border-[#E6E1DA]">
-                {img.caption}
-              </figcaption>
-            </figure>
+            <RevealOnScroll key={`${categoryInfo.id}-ref-${idx}`} delay={idx * 0.08}>
+              <figure className="overflow-hidden rounded-2xl border border-[#E6E1DA] bg-[#FFFFFF]">
+                <div className="aspect-[4/3] bg-[#EFEAE2]">
+                  <ResilientImage
+                    src={img.url}
+                    alt={img.caption}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-xs text-[#5C5852] border-t border-[#E6E1DA]">
+                  {img.caption}
+                </figcaption>
+              </figure>
+            </RevealOnScroll>
           ))}
         </div>
       </section>
 
       {/* 3. ITENS INCLUSOS, INVESTIMENTO & APROVAÇÃO */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <RevealOnScroll className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Coluna Esquerda: Itens Inclusos + Observações */}
           <div className="lg:col-span-7 space-y-8">
             <div className="rounded-2xl border border-[#E6E1DA] bg-[#FFFFFF] p-6 sm:p-8 space-y-5">
@@ -336,7 +336,7 @@ export function ProposalPage() {
               proposta preenchidos para formalizarmos o contrato e a reserva da data.
             </p>
           </aside>
-        </div>
+        </RevealOnScroll>
       </section>
     </main>
   );

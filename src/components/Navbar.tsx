@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, MessageCircle, X } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { STUDIO_INFO, buildWhatsAppUrl } from '../config/siteConfig';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   const whatsappHref = buildWhatsAppUrl(
     'Olá Mariana! Visitei seu site e gostaria de conversar sobre um orçamento fotográfico.',
@@ -122,6 +130,14 @@ export function Navbar() {
             </a>
           </div>
         </div>
+      )}
+      {/* Barra sutil de progresso da rolagem */}
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX }}
+          className="h-[2px] bg-[#2F4538] origin-left"
+        />
       )}
     </header>
   );

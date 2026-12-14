@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   MessageCircle,
   X,
 } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import {
   EVENT_CATEGORIES,
   EventCategoryId,
@@ -16,12 +17,20 @@ import {
   buildWhatsAppUrl,
 } from '../config/siteConfig';
 import { ResilientImage } from '../components/ResilientImage';
+import { RevealOnScroll } from '../components/RevealOnScroll';
 
 type FilterValue = 'todos' | EventCategoryId;
 
 export function HomePage() {
   const [activeCategory, setActiveCategory] = useState<FilterValue>('todos');
   const [lightboxPhoto, setLightboxPhoto] = useState<PortfolioPhoto | null>(null);
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroParallaxY = useTransform(heroScrollProgress, [0, 1], ['0%', '8%']);
 
   useEffect(() => {
     document.title = 'Mariana Oliveira Fotografia – Casamentos, Ensaios e Eventos';
@@ -86,7 +95,10 @@ export function HomePage() {
   return (
     <main>
       {/* 1. HERO SPLIT */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
+      <section
+        ref={heroSectionRef}
+        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
             <p className="text-xs font-medium tracking-wider text-[#5C5852]">
@@ -125,12 +137,17 @@ export function HomePage() {
 
           <div className="lg:col-span-6 flex">
             <figure className="relative w-full overflow-hidden rounded-2xl border border-[#E6E1DA] bg-[#EFEAE2] min-h-[380px] lg:min-h-[540px]">
-              <ResilientImage
-                src="/src/assets/images/hero_wedding_light_1797256867608.jpg"
-                alt="Casal caminhando de mãos dadas em jardim iluminado pelo sol de fim de tarde"
-                loading="eager"
-                className="w-full h-full object-cover"
-              />
+              <motion.div
+                style={shouldReduceMotion ? undefined : { y: heroParallaxY }}
+                className="w-full h-[108%] -mt-[4%]"
+              >
+                <ResilientImage
+                  src="/src/assets/images/hero_wedding_light_1797256867608.jpg"
+                  alt="Casal caminhando de mãos dadas em jardim iluminado pelo sol de fim de tarde"
+                  loading="eager"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-6 text-[#FAF8F5]">
                 <p className="font-serif text-lg">Cerimônia no Campo</p>
                 <p className="text-xs text-[#FAF8F5]/85">
@@ -142,7 +159,7 @@ export function HomePage() {
         </div>
 
         {/* Faixa horizontal de credenciais abaixo do split */}
-        <div className="mt-10 pt-8 border-t border-[#E6E1DA] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <RevealOnScroll className="mt-10 pt-8 border-t border-[#E6E1DA] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           <div>
             <p className="font-serif text-3xl text-[#1A1917] tabular-nums">10+ anos</p>
             <p className="text-xs sm:text-sm text-[#5C5852] mt-1">
@@ -167,27 +184,27 @@ export function HomePage() {
               Galeria privada em alta resolução
             </p>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* 2. SOBRE & ESTILO DE TRABALHO */}
       <section
         id="sobre"
-        className="border-t border-[#E6E1DA] bg-[#F2EFE9]/60 py-16 sm:py-20"
+        className="scroll-mt-16 border-t border-[#E6E1DA] bg-[#F2EFE9]/60 py-16 sm:py-20"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#E6E1DA] bg-[#EFEAE2] aspect-[4/3] lg:aspect-[4/3]">
+            <RevealOnScroll className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#E6E1DA] bg-[#EFEAE2] aspect-[3/4] max-w-md mx-auto lg:max-w-none">
                 <ResilientImage
                   src={STUDIO_INFO.photographerPortrait}
-                  alt="Retrato da fotógrafa Mariana Oliveira segurando câmera fotográfica no estúdio"
-                  className="w-full h-full object-cover"
+                  alt="Retrato da fotógrafa Mariana Oliveira"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
-            </div>
+            </RevealOnScroll>
 
-            <div className="lg:col-span-7 space-y-6">
+            <RevealOnScroll delay={0.08} className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
                 <p className="text-xs font-medium tracking-wider text-[#5C5852]">
                   Sobre a Fotógrafa
@@ -235,15 +252,15 @@ export function HomePage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
 
       {/* 3. ESPECIALIDADES / TIPOS DE EVENTOS */}
-      <section id="especialidades" className="py-16 sm:py-20 border-t border-[#E6E1DA]">
+      <section id="especialidades" className="scroll-mt-16 py-16 sm:py-20 border-t border-[#E6E1DA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-3 mb-12">
+          <RevealOnScroll className="max-w-2xl space-y-3 mb-12">
             <p className="text-xs font-medium tracking-wider text-[#5C5852]">
               Especialidades
             </p>
@@ -254,14 +271,12 @@ export function HomePage() {
               Conheça os cinco formatos de trabalho do estúdio e selecione uma categoria para
               explorar fotografias correspondentes no portfólio.
             </p>
-          </div>
+          </RevealOnScroll>
 
           <div className="divide-y divide-[#E6E1DA] border-y border-[#E6E1DA]">
-            {EVENT_CATEGORIES.map((category) => (
-              <article
-                key={category.id}
-                className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
-              >
+            {EVENT_CATEGORIES.map((category, index) => (
+              <RevealOnScroll key={category.id} delay={index * 0.05}>
+                <article className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div className="md:col-span-3 flex items-center gap-4">
                   <div className="w-20 h-16 rounded-lg overflow-hidden border border-[#E6E1DA] bg-[#EFEAE2] shrink-0">
                     <ResilientImage
@@ -299,7 +314,8 @@ export function HomePage() {
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
-              </article>
+                </article>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -308,10 +324,10 @@ export function HomePage() {
       {/* 4. GALERIA DE PORTFÓLIO */}
       <section
         id="portfolio"
-        className="py-16 sm:py-20 border-t border-[#E6E1DA] bg-[#FFFFFF]"
+        className="scroll-mt-16 py-16 sm:py-20 border-t border-[#E6E1DA] bg-[#FFFFFF]"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <RevealOnScroll className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="space-y-2 max-w-xl">
               <p className="text-xs font-medium tracking-wider text-[#5C5852]">
                 Portfólio Selecionado
@@ -357,7 +373,7 @@ export function HomePage() {
                 </button>
               ))}
             </div>
-          </div>
+          </RevealOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredPhotos.map((photo, index) => {
@@ -365,38 +381,41 @@ export function HomePage() {
                 activeCategory === 'todos' && index === 0 && filteredPhotos.length > 3;
 
               return (
-                <article
+                <RevealOnScroll
                   key={photo.id}
-                  className={`group ${isWide ? 'md:col-span-2 lg:col-span-2' : ''}`}
+                  delay={index * 0.05}
+                  className={isWide ? 'md:col-span-2 lg:col-span-2' : ''}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setLightboxPhoto(photo)}
-                    className="block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4538] rounded-2xl"
-                  >
-                    <div
-                      className={`overflow-hidden rounded-2xl border border-[#E6E1DA] bg-[#EFEAE2] ${
-                        isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
-                      }`}
+                  <article className="group">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxPhoto(photo)}
+                      className="block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4538] rounded-2xl"
                     >
-                      <ResilientImage
-                        src={photo.imageUrl}
-                        alt={photo.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </div>
+                      <div
+                        className={`overflow-hidden rounded-2xl border border-[#E6E1DA] bg-[#EFEAE2] ${
+                          isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
+                        }`}
+                      >
+                        <ResilientImage
+                          src={photo.imageUrl}
+                          alt={photo.title}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                      </div>
 
-                    <div className="pt-3.5 space-y-1">
-                      <h3 className="font-serif text-xl font-medium text-[#1A1917] group-hover:text-[#2F4538] transition-colors">
-                        {photo.title}
-                      </h3>
-                      <p className="text-xs text-[#5C5852] tabular-nums">
-                        {photo.categoryLabel} <span aria-hidden="true">·</span>{' '}
-                        {photo.location} <span aria-hidden="true">·</span> {photo.year}
-                      </p>
-                    </div>
-                  </button>
-                </article>
+                      <div className="pt-3.5 space-y-1">
+                        <h3 className="font-serif text-xl font-medium text-[#1A1917] group-hover:text-[#2F4538] transition-colors">
+                          {photo.title}
+                        </h3>
+                        <p className="text-xs text-[#5C5852] tabular-nums">
+                          {photo.categoryLabel} <span aria-hidden="true">·</span>{' '}
+                          {photo.location} <span aria-hidden="true">·</span> {photo.year}
+                        </p>
+                      </div>
+                    </button>
+                  </article>
+                </RevealOnScroll>
               );
             })}
           </div>
@@ -404,9 +423,9 @@ export function HomePage() {
       </section>
 
       {/* 5. CONTATO & FLUXO DE PROPOSTA */}
-      <section id="contato" className="py-16 sm:py-20 border-t border-[#E6E1DA]">
+      <section id="contato" className="scroll-mt-16 py-16 sm:py-20 border-t border-[#E6E1DA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#E6E1DA] bg-[#F2EFE9] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <RevealOnScroll className="rounded-2xl border border-[#E6E1DA] bg-[#F2EFE9] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <p className="text-xs font-medium tracking-wider text-[#5C5852]">
                 Atendimento & Orçamentos
@@ -440,7 +459,7 @@ export function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
 
